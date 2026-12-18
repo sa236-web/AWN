@@ -836,6 +836,20 @@ footer .overline {
 .foot-bottom nav {
   gap: 2rem;
 }
+.developer-credit {
+  color: #79958b;
+  font:
+    400 0.8125rem/1.6 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  text-align: center;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+.developer-credit span {
+  white-space: nowrap;
+}
 .foot-bottom p {
   color: #b4c4bf;
   font-size: 0.87rem;
