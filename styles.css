@@ -1696,7 +1696,9 @@ dialog::backdrop {
 .screen {
   display: block;
   aspect-ratio: 1 / 2.02;
-  border-radius: 50px;
+  --screen-radius: 50px;
+  border-radius: var(--screen-radius);
+  clip-path: inset(0 round var(--screen-radius));
   container-type: inline-size;
   background: #f9faf7;
 }
@@ -2049,8 +2051,8 @@ dialog::backdrop {
   height: 22.5cqw;
   display: flex;
   justify-content: space-around;
-  background: #fffffff7;
-  backdrop-filter: blur(16px);
+  /* Keep the navigation inside the rounded phone display on WebKit. */
+  background: #fff;
   padding: 2.3cqw 2cqw 4.4cqw;
   border-top: 1px solid #e3e8e4;
   z-index: 3;
@@ -2697,7 +2699,7 @@ dialog::backdrop {
     padding-inline: 8px;
   }
   .screen {
-    border-radius: 39px;
+    --screen-radius: 39px;
   }
   .device {
     border-radius: 44px;
@@ -3052,4 +3054,174 @@ html:has(#aounEntry:not([hidden])) {
   #apps p {
     font-size: 0.93rem;
   }
+}
+
+/* Feedback and site information */
+.faq-link,
+.info-dialog a,
+.policy-links button {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.faq-link {
+  margin-bottom: 1.5rem;
+}
+.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.45rem;
+  font-size: 0.84rem;
+}
+.policy-links button {
+  min-height: 40px;
+}
+footer .policy-links {
+  padding-bottom: 18px;
+}
+footer .policy-links button {
+  color: #b4c4bf;
+  text-decoration: none;
+}
+footer .policy-links button:hover {
+  color: var(--lime);
+}
+.foot-bottom {
+  padding-bottom: 18px;
+}
+.info-dialog {
+  width: min(92vw, 570px);
+  padding: 0 clamp(20px, 4vw, 34px) 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 0.95rem;
+}
+.info-heading {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 12px;
+  gap: 12px;
+}
+.info-heading h2 {
+  font-size: clamp(1.18rem, 4.5vw, 1.55rem);
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+.info-heading .round {
+  background: #edf3ef;
+  color: var(--ink);
+  border: 0;
+  flex: none;
+}
+.info-heading .round:hover {
+  background: #deebde;
+}
+.info-dialog h3 {
+  font-size: 1.04rem;
+  margin: 1.1em 0 0.35em;
+}
+.info-dialog p {
+  font-size: 0.91rem;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0 0 0.5em;
+}
+#feedback-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+#feedback-form label {
+  font-size: 0.93rem;
+  font-weight: 560;
+  margin-top: 6px;
+}
+#feedback-form :is(input, textarea, select) {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #f7faf7;
+  border: 1px solid #bdcdc2;
+  border-radius: 12px;
+  line-height: 1.55;
+}
+#feedback-form textarea {
+  resize: vertical;
+  min-height: 86px;
+}
+#feedback-form p,
+.info-dialog .fallback,
+.info-dialog .external-form {
+  font-size: 0.82rem;
+}
+.draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+.draft-actions .button {
+  flex: 1;
+  padding: 10px 15px;
+  font-size: 0.92rem;
+  min-height: 48px;
+}
+#copy-message {
+  background: #e8f3e4;
+}
+#draft-status:empty {
+  display: none;
+}
+#feedback .policy-links {
+  margin-top: 14px;
+  border-top: 1px solid #d6e1da;
+  padding-top: 8px;
+}
+@media (max-width: 420px) {
+  .draft-actions .button {
+    padding-inline: 10px;
+    font-size: 0.84rem;
+  }
+  .info-dialog .policy-links {
+    column-gap: 0.85rem;
+  }
+}
+@media (max-height: 760px) {
+  .info-heading {
+    padding: 12px 0 8px;
+  }
+  .info-dialog p {
+    line-height: 1.6;
+  }
+  #feedback-form {
+    gap: 4px;
+  }
+  #feedback-form textarea {
+    min-height: 68px;
+    height: 68px;
+  }
+  #feedback-form label {
+    margin-top: 3px;
+  }
+  .draft-actions {
+    margin: 6px 0 0;
+  }
+}
+
+.info-dialog .recipient {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--green);
+  font-weight: 600;
+  flex-wrap: wrap;
 }

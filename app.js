@@ -130,6 +130,86 @@
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) el.close();
   });
 
+  // Drafts stay in this dialog until the visitor chooses an action.
+  const feedback = $("#feedback"),
+    form = $("#feedback-form");
+  const topic = $("#topic"),
+    message = $("#message"),
+    reply = $("#reply");
+  const status = $("#draft-status"),
+    manual = $("#manual-copy");
+  on("[data-info]", (button) => document.getElementById(button.dataset.info).showModal());
+  function updateDraft() {
+    $("#cause-hint").hidden = topic.value !== "cause";
+    message.setCustomValidity("");
+    status.textContent = "";
+    manual.hidden = true;
+    manual.value = "";
+  }
+  on("[data-feedback]", (button) => {
+    topic.value = button.dataset.feedback;
+    updateDraft();
+    feedback.showModal();
+  });
+  feedback.addEventListener("close", () => {
+    form.reset();
+    updateDraft();
+  });
+  form.addEventListener("input", updateDraft);
+  function draft() {
+    if (!message.value.trim()) {
+      message.setCustomValidity(t("اكتب تفاصيل رسالتك.", "Enter a message."));
+      message.reportValidity();
+      return null;
+    }
+    const subject = "AWN — " + topic.selectedOptions[0].textContent.trim();
+    const body = [message.value.trim()];
+    if (reply.value.trim()) body.push(t("للرد", "Reply to") + " — " + reply.value.trim());
+    return { subject, body: body.join("\n\n") };
+  }
+  function offerCopy(text) {
+    manual.value = text;
+    manual.hidden = false;
+    manual.focus();
+    manual.select();
+    status.textContent = t(
+      "انسخ النص المحدد وأرسله لبريد عَون.",
+      "Copy the selected text and email it to AWN.",
+    );
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = draft();
+    if (!data) return;
+    const uri =
+      "mailto:awntaxi@gmail.com?subject=" +
+      encodeURIComponent(data.subject) +
+      "&body=" +
+      encodeURIComponent(data.body.replace(/\n/g, "\r\n"));
+    // Avoid truncating long encoded drafts in mail clients.
+    if (uri.length > 2000) {
+      offerCopy(data.subject + "\n\n" + data.body);
+      return;
+    }
+    status.textContent = t(
+      "راجع الرسالة بتطبيق البريد واضغط إرسال.",
+      "Review the draft and press Send in your email app.",
+    );
+    location.href = uri;
+  });
+  on("#copy-message", async () => {
+    const data = draft();
+    if (!data) return;
+    const text = data.subject + "\n\n" + data.body;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (feedback.open)
+        status.textContent = t("نسخنا الرسالة. بعدك تحتاج ترسلها.", "Copied. You still need to send it.");
+    } catch {
+      if (feedback.open) offerCopy(text);
+    }
+  });
+
   // AWN's rider walkthrough is local. It never initiates bookings, calls or payments.
   const phone = $("#ridePhone"),
     dst = $("#dest"),

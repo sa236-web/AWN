@@ -9,13 +9,29 @@
       content="عَون تطبيق عراقي يسهّل مشاويرك اليومية. جرّب رحلة توضيحية وتعرّف على تطبيقَي الركّاب والسائقين وأثر عون الخيري."
     />
     <meta name="theme-color" content="#061e1d" />
+    <link rel="canonical" href="https://sa236-web.github.io/AWN/" />
+    <meta property="og:url" content="https://sa236-web.github.io/AWN/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="عَون AWN" />
+    <meta property="og:locale" content="ar_IQ" />
+    <meta property="og:image" content="https://sa236-web.github.io/AWN/assets/awn-share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="شعار عَون وشعارنا مشوارك ويانه، وخيرك يوصل لغيرك" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sa236-web.github.io/AWN/assets/awn-share.png" />
+    <meta name="twitter:image:alt" content="عَون، مشوارك ويانه وخيرك يوصل لغيرك" />
     <meta property="og:title" content="عَون AWN | مشوارك ويانه" />
-    <meta property="og:description" content="كل مشوار إله وجهة، وكل خير إله طريق." />
+    <meta
+      property="og:description"
+      content="جرّب مشوار توضيحي بالناصرية وتابع أخبار إطلاق تطبيقَي الزبون والكابتن."
+    />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=1bc79d5" />
-    <script src="intro.js" defer></script>
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=27dc21de" />
+    <script src="intro.js?v=58ada0b2" defer></script>
+    <script src="app.js?v=779c8c8e" defer></script>
   </head>
   <body>
     <div id="aounEntry" hidden dir="rtl" role="dialog" aria-label="مقدمة عون" aria-modal="true">
@@ -672,9 +688,7 @@
                     </div>
                     <strong data-en="Welcome">هلا بيك</strong>
                     <h3 data-en="Where to today?">وين رايح اليوم؟</h3>
-                    <p data-en="Get a ride anywhere in Nasiriyah.">
-                      سيارة توصلك وين ما تريد، بأي مكان بالناصرية.
-                    </p>
+                    <p data-en="Try a demo ride in Nasiriyah.">جرّب مشوار توضيحي بالناصرية.</p>
                     <svg
                       class="awnTaxi"
                       xmlns="http://www.w3.org/2000/svg"
@@ -1252,14 +1266,15 @@
             >
               نخصّص جزء من أرباحنا لدعم المبادرات الخيرية. وإذا تعرف مبادرة قريبة من أهل منطقتك، احچيلنا عنها.
             </p>
-            <a
+            <button
+              type="button"
               class="button lime"
-              href="https://aoun.likesyou.org/feedback.html"
-              target="_blank"
-              rel="noopener noreferrer"
+              data-feedback="cause"
+              aria-haspopup="dialog"
               data-en="Suggest a cause"
-              >اقترح مبادرة</a
             >
+              اقترح مبادرة
+            </button>
           </div>
         </div>
       </section>
@@ -1270,17 +1285,50 @@
         </div>
         <div>
           <details name="help">
+            <summary>
+              <span data-en="Can I book a ride here?">أگدر أحجز مشوار من الموقع؟</span><i></i>
+            </summary>
+            <p
+              data-en="You can try a demo ride in Nasiriyah. This site does not book rides or take payments. For coverage and service hours in your area, contact the team."
+            >
+              تگدر تجرّب مشوار بالناصرية من الموقع بدون حجز أو دفع. إذا تحب تعرف عن التغطية وأوقات الخدمة
+              بمنطقتك، اسأل فريق عَون.
+            </p>
+            <a href="#contact" data-en="Contact the team">تواصل ويانه</a>
+          </details>
+          <details name="help">
+            <summary>
+              <span data-en="How can I drive with AWN?">شلون أنضم كابتن ويّه عَون؟</span><i></i>
+            </summary>
+            <p
+              data-en="The driver app is coming soon. Ask the team on WhatsApp about your city and registration requirements. This site does not accept applications or documents."
+            >
+              تطبيق الكابتن راح ينزل قريباً. راسلنا على واتساب واذكر مدينتك حتى تستفسر عن شروط الانضمام.
+              الموقع ما يستلم طلبات تسجيل أو مستمسكات.
+            </p>
+            <a
+              href="https://wa.me/9647844404052"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-en="Ask about driving on WhatsApp"
+              >استفسر على واتساب</a
+            >
+          </details>
+          <details name="help">
             <summary><span data-en="How do I know the fare?">شلون أعرف سعر المشوار؟</span><i></i></summary>
             <p
-              data-en="Set your pickup and destination in the app. You’ll see the fare and trip details before you confirm."
+              data-en="Select a destination in the demo to see a sample fare. The prices and discounts shown here are examples."
             >
-              من تحدد نقطة الانطلاق والوجهة بالتطبيق، يطلع لك السعر وتفاصيل الرحلة قبل ما تأكّد الطلب.
+              اختار وجهتك بالعرض حتى تشوف مثال على الأجرة. الأسعار والخصومات اللي تشوفها هنا للتجربة فقط.
             </p>
           </details>
           <details name="help">
             <summary><span data-en="Can I follow my ride?">أگدر أتتبّع مشواري؟</span><i></i></summary>
-            <p data-en="Yes. You can see your driver on the map and follow your route until you arrive.">
-              إي، تگدر تشوف موقع السائق على الخريطة وتتابع طريقك لحد ما توصل.
+            <p
+              data-en="The demo shows a simulated car moving on a map. It does not track your location or a live driver."
+            >
+              تگدر تتابع حركة السيارة على الخريطة بالعرض. الحركة تجريبية، والموقع ما يتتبّع موقعك أو موقع
+              كابتن حقيقي.
             </p>
           </details>
           <details name="help">
@@ -1309,16 +1357,20 @@
             <summary>
               <span data-en="How can I share feedback?">شلون أوصل اقتراح أو شكوى؟</span><i></i>
             </summary>
-            <p data-en="Choose the type of feedback and add the details using AWN’s feedback form.">
-              اختار نوع الملاحظة واكتب التفاصيل بنموذج الشكاوى والمقترحات على موقع عَون.
-            </p>
-            <a
-              href="https://aoun.likesyou.org/feedback.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-en="Open feedback form"
-              >افتح النموذج</a
+            <p
+              data-en="Choose a topic and write a message. Review it in your email app before sending it to AWN."
             >
+              اختار نوع الملاحظة واكتب التفاصيل. راجع الرسالة بتطبيق البريد واضغط إرسال حتى توصل لفريق عَون.
+            </p>
+            <button
+              type="button"
+              class="faq-link"
+              data-feedback="suggestion"
+              aria-haspopup="dialog"
+              data-en="Open feedback form"
+            >
+              افتح النموذج
+            </button>
           </details>
         </div>
       </section>
@@ -1339,14 +1391,15 @@
               ><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg
               ><span data-en="Chat on WhatsApp">راسلنا على واتساب</span></a
             >
-            <a
+            <button
+              type="button"
               class="button border"
-              href="https://aoun.likesyou.org/feedback.html"
-              target="_blank"
-              rel="noopener noreferrer"
+              data-feedback="complaint"
+              aria-haspopup="dialog"
               data-en="Feedback and complaints"
-              >الشكاوى والمقترحات</a
             >
+              الشكاوى والمقترحات
+            </button>
           </div>
         </div>
         <address class="channels">
@@ -1380,6 +1433,14 @@
             ><a href="#about" data-en="About AWN">عن عون</a><a href="#faq" data-en="FAQs">الأسئلة الشائعة</a>
           </nav>
           <p data-en="© 2026 AWN, Iraq">© ٢٠٢٦ عَون، العراق</p>
+        </div>
+        <div class="policy-links">
+          <button type="button" data-info="privacy" aria-haspopup="dialog" data-en="Website privacy">
+            سياسة الخصوصية
+          </button>
+          <button type="button" data-info="terms" aria-haspopup="dialog" data-en="Website terms">
+            شروط استخدام الموقع
+          </button>
         </div>
         <p class="developer-credit" lang="en" dir="ltr">
           Developed by Sajad Ali Ghalib <span>· AWN Team</span>
@@ -1439,6 +1500,159 @@
           >استفسر عن الانضمام على واتساب</a
         >
       </div>
+    </dialog>
+    <dialog id="feedback" class="info-dialog" aria-labelledby="feedback-title">
+      <div class="info-heading">
+        <h2 id="feedback-title" data-en="Write to AWN">اكتب لفريق عَون</h2>
+        <button type="button" data-dismiss class="round" aria-label="إغلاق" data-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+
+      <p class="recipient"><span data-en="To">إلى</span> <bdi dir="ltr">awntaxi@gmail.com</bdi></p>
+      <p data-en="Open your email app below and press Send there. The team will see your email address.">
+        اضغط «افتح تطبيق البريد» وبعدين «إرسال» من تطبيقك حتى توصل الرسالة للفريق. راح يظهر إلنا عنوان بريدك.
+      </p>
+      <form id="feedback-form" autocomplete="off">
+        <label for="topic" data-en="Topic">نوع الرسالة</label>
+        <select id="topic">
+          <option value="complaint" data-en="Complaint">شكوى</option>
+          <option value="suggestion" data-en="Suggestion">اقتراح</option>
+          <option value="cause" data-en="Charitable initiative">مبادرة خيرية</option>
+          <option value="praise" data-en="Positive experience">تجربة حلوة</option>
+          <option value="other" data-en="Other">شي ثاني</option>
+        </select>
+        <label for="message" data-en="Details">التفاصيل</label>
+        <p
+          id="cause-hint"
+          hidden
+          data-en="Describe the initiative and the area it serves. Leave out names and addresses of beneficiaries."
+        >
+          احچيلنا عن فكرة المبادرة والمنطقة اللي تخدمها، بدون أسماء المستفيدين أو عناوينهم.
+        </p>
+        <textarea
+          id="message"
+          rows="3"
+          dir="auto"
+          required
+          maxlength="600"
+          aria-describedby="message-hint"
+        ></textarea>
+        <p id="message-hint" data-en="Up to 600 characters. Leave out ID and payment details.">
+          لحد ٦٠٠ حرف. لا تكتب بيانات المستمسكات أو الدفع.
+        </p>
+        <label for="reply" data-en="Alternative phone or email (optional)"
+          >رقم أو بريد آخر للرد (اختياري)</label
+        >
+        <input type="text" id="reply" maxlength="80" dir="auto" />
+        <div class="draft-actions">
+          <button type="submit" class="button dark" data-en="Open email app">افتح تطبيق البريد</button>
+          <button type="button" id="copy-message" class="button" data-en="Copy message">انسخ الرسالة</button>
+        </div>
+        <p id="draft-status" role="status"></p>
+        <textarea
+          id="manual-copy"
+          readonly
+          hidden
+          dir="auto"
+          aria-label="نص الرسالة للنسخ"
+          data-label="Message to copy"
+        ></textarea>
+      </form>
+      <p class="fallback">
+        <span data-en="No email app? Copy the message and send it to"
+          >إذا ما فتح البريد، انسخ الرسالة وأرسلها إلى</span
+        >
+        <a dir="ltr" href="mailto:awntaxi@gmail.com">awntaxi@gmail.com</a>
+      </p>
+      <a
+        class="external-form"
+        href="https://aoun.likesyou.org/feedback.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="Prefer to leave out your name? Open the external Arabic form"
+        >تفضّل تكتب بدون اسم؟ افتح النموذج الخارجي</a
+      >
+      <div class="policy-links">
+        <button type="button" data-info="privacy" aria-haspopup="dialog" data-en="Website privacy">
+          سياسة الخصوصية
+        </button>
+        <button type="button" data-info="terms" aria-haspopup="dialog" data-en="Website terms">
+          شروط استخدام الموقع
+        </button>
+      </div>
+    </dialog>
+    <dialog id="privacy" class="info-dialog" aria-labelledby="privacy-title">
+      <div class="info-heading">
+        <h2 id="privacy-title" data-en="Website privacy">سياسة خصوصية الموقع</h2>
+        <button type="button" data-dismiss class="round" aria-label="إغلاق" data-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+
+      <h3 data-en="On your device">على جهازك</h3>
+      <p
+        data-en="Your browser remembers the language until you clear site data. It also remembers the intro for this tab session. The demo uses sample routes and does not request your location."
+      >
+        متصفحك يتذكّر اللغة لحد ما تمسح بيانات الموقع، ويتذكّر عرض المقدمة خلال جلسة التبويب. الرحلات تجريبية
+        والموقع ما يطلب موقعك الجغرافي.
+      </p>
+      <h3 data-en="When you contact us">من تراسلنا</h3>
+      <p
+        data-en="This page prepares a draft on your device. It does not save it to a database. Opening your email app passes it the text. If you send, AWN receives your email address, message and any contact details you include. Copying puts the text on your clipboard."
+      >
+        الصفحة تجهّز المسودة على جهازك وما تخزّنها بقاعدة بيانات. من تفتح تطبيق البريد، ينتقل النص إله. إذا
+        أرسلت الرسالة، يستلم فريق عَون عنوان بريدك والنص وأي وسيلة رد تضيفها. خيار النسخ يضع النص بحافظة
+        جهازك.
+      </p>
+      <p data-en="For questions about retention or to request deletion of a message, contact the team at">
+        للسؤال عن مدة الاحتفاظ برسالتك أو لطلب حذفها، راسل الفريق على
+      </p>
+      <a dir="ltr" href="mailto:awntaxi@gmail.com">awntaxi@gmail.com</a>
+      <h3 data-en="Hosting and external services">الاستضافة والخدمات الخارجية</h3>
+      <p
+        data-en="GitHub Pages logs IP addresses for security. The external feedback form, WhatsApp, Instagram and your email provider handle data separately."
+      >
+        يسجّل GitHub Pages عنوان الإنترنت (IP) لأغراض أمنية. النموذج الخارجي وواتساب وإنستغرام ومزوّد البريد
+        يتعاملون ويا بياناتك بشكل منفصل عن هالصفحة.
+      </p>
+      <a
+        href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="GitHub Pages data collection"
+        >تفاصيل جمع البيانات في GitHub Pages</a
+      >
+    </dialog>
+    <dialog id="terms" class="info-dialog" aria-labelledby="terms-title">
+      <div class="info-heading">
+        <h2 id="terms-title" data-en="Website terms">شروط استخدام الموقع</h2>
+        <button type="button" data-dismiss class="round" aria-label="إغلاق" data-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+
+      <h3 data-en="The ride demo">تجربة المشوار</h3>
+      <p
+        data-en="Use this site to learn about AWN and try a simulated trip. The map, fares, offers, times, account and driver details are examples. The demo does not book, charge, track or send ratings."
+      >
+        هذا الموقع للتعرّف على عَون وتجربة مشوار توضيحي. الخريطة والأجور والعروض والأوقات وبيانات الحساب
+        والكابتن أمثلة. التجربة ما تحجز رحلة أو تخصم مبلغ أو تتتبّع موقعك أو ترسل تقييمك.
+      </p>
+      <h3 data-en="Before you rely on the demo">حدود العرض</h3>
+      <p
+        data-en="Demo routes do not confirm coverage. The emergency button in the demo is inactive. For an emergency, contact local emergency services directly."
+      >
+        مسارات العرض ما تأكّد توفر الخدمة بمنطقتك. زر الطوارئ داخل التجربة غير متصل. بالحالات الطارئة اتصل
+        بالجهة المختصة مباشرة.
+      </p>
+      <h3 data-en="Messages and suggestions">الرسائل والمقترحات</h3>
+      <p
+        data-en="Share only information needed for your question. Leave out private details about others. An inquiry does not register a driver, confirm a ride or approve a charitable initiative."
+      >
+        اكتب بس التفاصيل اللازمة لاستفسارك وتجنّب معلومات الآخرين الخاصة. مراسلة الفريق ما تسجّلك كابتن أو
+        تأكّد حجز مشوار أو موافقة على مبادرة.
+      </p>
     </dialog>
   </body>
 </html>

@@ -37,6 +37,16 @@
     close();
     return;
   }
+  try {
+    const key = "awn:intro-seen";
+    if (sessionStorage.getItem(key)) {
+      close();
+      return;
+    }
+    sessionStorage.setItem(key, "1");
+  } catch {
+    // A blocked storage API should never prevent access to the site.
+  }
   root.hidden = false;
   btn.onclick = close;
   document.addEventListener("keydown", key, true);
