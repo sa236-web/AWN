@@ -138,7 +138,7 @@
     reply = $("#reply");
   const status = $("#draft-status"),
     manual = $("#manual-copy");
-  on("[data-info]", (button) => document.getElementById(button.dataset.info).showModal());
+  on("[data-terms]", () => $("#terms").showModal());
   function updateDraft() {
     $("#cause-hint").hidden = topic.value !== "cause";
     message.setCustomValidity("");

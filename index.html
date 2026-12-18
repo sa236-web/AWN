@@ -31,7 +31,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css?v=27dc21de" />
     <script src="intro.js?v=58ada0b2" defer></script>
-    <script src="app.js?v=779c8c8e" defer></script>
+    <script src="app.js?v=64be4539" defer></script>
   </head>
   <body>
     <div id="aounEntry" hidden dir="rtl" role="dialog" aria-label="مقدمة عون" aria-modal="true">
@@ -1435,10 +1435,7 @@
           <p data-en="© 2026 AWN, Iraq">© ٢٠٢٦ عَون، العراق</p>
         </div>
         <div class="policy-links">
-          <button type="button" data-info="privacy" aria-haspopup="dialog" data-en="Website privacy">
-            سياسة الخصوصية
-          </button>
-          <button type="button" data-info="terms" aria-haspopup="dialog" data-en="Website terms">
+          <button type="button" data-terms aria-haspopup="dialog" data-en="Website terms">
             شروط استخدام الموقع
           </button>
         </div>
@@ -1574,55 +1571,10 @@
         >تفضّل تكتب بدون اسم؟ افتح النموذج الخارجي</a
       >
       <div class="policy-links">
-        <button type="button" data-info="privacy" aria-haspopup="dialog" data-en="Website privacy">
-          سياسة الخصوصية
-        </button>
-        <button type="button" data-info="terms" aria-haspopup="dialog" data-en="Website terms">
+        <button type="button" data-terms aria-haspopup="dialog" data-en="Website terms">
           شروط استخدام الموقع
         </button>
       </div>
-    </dialog>
-    <dialog id="privacy" class="info-dialog" aria-labelledby="privacy-title">
-      <div class="info-heading">
-        <h2 id="privacy-title" data-en="Website privacy">سياسة خصوصية الموقع</h2>
-        <button type="button" data-dismiss class="round" aria-label="إغلاق" data-label="Close">
-          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
-        </button>
-      </div>
-
-      <h3 data-en="On your device">على جهازك</h3>
-      <p
-        data-en="Your browser remembers the language until you clear site data. It also remembers the intro for this tab session. The demo uses sample routes and does not request your location."
-      >
-        متصفحك يتذكّر اللغة لحد ما تمسح بيانات الموقع، ويتذكّر عرض المقدمة خلال جلسة التبويب. الرحلات تجريبية
-        والموقع ما يطلب موقعك الجغرافي.
-      </p>
-      <h3 data-en="When you contact us">من تراسلنا</h3>
-      <p
-        data-en="This page prepares a draft on your device. It does not save it to a database. Opening your email app passes it the text. If you send, AWN receives your email address, message and any contact details you include. Copying puts the text on your clipboard."
-      >
-        الصفحة تجهّز المسودة على جهازك وما تخزّنها بقاعدة بيانات. من تفتح تطبيق البريد، ينتقل النص إله. إذا
-        أرسلت الرسالة، يستلم فريق عَون عنوان بريدك والنص وأي وسيلة رد تضيفها. خيار النسخ يضع النص بحافظة
-        جهازك.
-      </p>
-      <p data-en="For questions about retention or to request deletion of a message, contact the team at">
-        للسؤال عن مدة الاحتفاظ برسالتك أو لطلب حذفها، راسل الفريق على
-      </p>
-      <a dir="ltr" href="mailto:awntaxi@gmail.com">awntaxi@gmail.com</a>
-      <h3 data-en="Hosting and external services">الاستضافة والخدمات الخارجية</h3>
-      <p
-        data-en="GitHub Pages logs IP addresses for security. The external feedback form, WhatsApp, Instagram and your email provider handle data separately."
-      >
-        يسجّل GitHub Pages عنوان الإنترنت (IP) لأغراض أمنية. النموذج الخارجي وواتساب وإنستغرام ومزوّد البريد
-        يتعاملون ويا بياناتك بشكل منفصل عن هالصفحة.
-      </p>
-      <a
-        href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-en="GitHub Pages data collection"
-        >تفاصيل جمع البيانات في GitHub Pages</a
-      >
     </dialog>
     <dialog id="terms" class="info-dialog" aria-labelledby="terms-title">
       <div class="info-heading">
