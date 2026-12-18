@@ -39,3 +39,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## التواصل
 
 [واتساب](https://wa.me/9647844404052) · هاتف `07844404052` · [awntaxi@gmail.com](mailto:awntaxi@gmail.com) · [@awn_iraq](https://www.instagram.com/awn_iraq)
+
+## تطوير الموقع
+
+**Sajad Ali Ghalib** · مطوّر الموقع وعضو فريق **AWN**
+
+للتواصل مع المطوّر على تليجرام [@Sa23_6](https://t.me/Sa23_6).
